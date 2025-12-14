@@ -1,0 +1,33 @@
+<?php
+
+use Illuminate\Database\Migrations\Migration;
+use Illuminate\Database\Schema\Blueprint;
+use Illuminate\Support\Facades\Schema;
+
+return new class extends Migration
+{
+    /**
+     * Run the migrations.
+     */
+    public function up(): void
+    {
+        Schema::table('supplier_products', function (Blueprint $table) {
+            // kalau sudah ada data lama, buat nullable dulu biar migrate aman
+            if (!Schema::hasColumn('supplier_products', 'supplier_id')) {
+                $table->foreignId('supplier_id')
+                    ->nullable()
+                    ->constrained('suppliers')
+                    ->cascadeOnDelete()
+                    ->after('id');
+            }
+        });
+    }
+
+    /**
+     * Reverse the migrations.
+     */
+    public function down(): void
+    {
+        Schema::dropIfExists('supplier_products_items');
+    }
+};
